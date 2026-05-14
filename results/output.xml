@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.13 on win32)" generated="2026-05-14T18:03:40.499965" rpa="false" schemaversion="5">
+<suite id="s1" name="Robot" source="C:\Users\tgibert\Desktop\robot">
+<suite id="s1-s1" name="Tests" source="C:\Users\tgibert\Desktop\robot\tests">
+<suite id="s1-s1-s1" name="Test" source="C:\Users\tgibert\Desktop\robot\tests\test.robot">
+<test id="s1-s1-s1-t1" name="Remplir Formulaire Téléchargement" line="15">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:41.169046" level="INFO">Opening browser 'chrome' to base url 'https://www.marchespublics.gov.ma/index.php?page=entreprise.EntrepriseDemandeTelechargementDce&amp;refConsultation=998513&amp;orgAcronyme=q9t'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--headless=new");add_argument("--disable-gpu");add_argument("--no-sandbox")</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-14T18:03:41.168270" elapsed="5.105803"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-14T18:03:46.274672" elapsed="0.041382"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${NOM_FIELD}</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-14T18:03:46.316534" elapsed="0.054549"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:46.372268" level="INFO">Typing text 'Test1' into text field 'xpath=//input[contains(@id, '_nom')]'.</msg>
+<arg>${NOM_FIELD}</arg>
+<arg>Test1</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T18:03:46.371646" elapsed="0.217027"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${PRENOM_FIELD}</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-14T18:03:46.589221" elapsed="0.045809"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:46.636164" level="INFO">Typing text 'Test2' into text field 'xpath=//input[@title='Prénom']'.</msg>
+<arg>${PRENOM_FIELD}</arg>
+<arg>Test2</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T18:03:46.635566" elapsed="0.161141"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${MAIL_FIELD}</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-14T18:03:46.797242" elapsed="0.033165"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:46.831378" level="INFO">Typing text 'Test@gmail.com' into text field 'xpath=//input[@title='Adresse électronique']'.</msg>
+<arg>${MAIL_FIELD}</arg>
+<arg>Test@gmail.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T18:03:46.830910" elapsed="0.174040"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${CHECKBOX_CGU}</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-14T18:03:47.005473" elapsed="0.036937"/>
+</kw>
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:47.043418" level="INFO">Selecting checkbox 'xpath=//input[contains(@id, 'accepterConditions')]'.</msg>
+<arg>${CHECKBOX_CGU}</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T18:03:47.042986" elapsed="0.193625"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:47.237625" level="INFO">Executing JavaScript:
+document.getElementById("WACLauncher__Button").style.display="none";
+Without any arguments.</msg>
+<arg>document.getElementById("WACLauncher__Button").style.display="none";</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-05-14T18:03:47.237047" elapsed="0.014436"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${VALIDATE_BTN}</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-05-14T18:03:47.251961" elapsed="0.058665"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:47.311747" level="INFO">Clicking element 'xpath=//input[contains(@id, 'validateButton')]'.</msg>
+<arg>${VALIDATE_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T18:03:47.311104" elapsed="2.218215"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${BTN_TELECHARGER}</arg>
+<arg>timeout=30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-14T18:03:49.529941" elapsed="0.036191"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-05-14T18:03:49.566962" level="INFO">Clicking element 'xpath=//a[contains(@id, 'completeDownload')]'.</msg>
+<arg>${BTN_TELECHARGER}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T18:03:49.566511" elapsed="2.566824"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-14T18:03:52.133926" elapsed="2.158107"/>
+</kw>
+<status status="PASS" start="2026-05-14T18:03:41.164752" elapsed="13.128465"/>
+</test>
+<status status="PASS" start="2026-05-14T18:03:40.701610" elapsed="13.605017"/>
+</suite>
+<status status="PASS" start="2026-05-14T18:03:40.673145" elapsed="13.679845"/>
+</suite>
+<status status="PASS" start="2026-05-14T18:03:40.511785" elapsed="13.862017"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Robot" id="s1" pass="1" fail="0" skip="0">Robot</stat>
+<stat name="Tests" id="s1-s1" pass="1" fail="0" skip="0">Robot.Tests</stat>
+<stat name="Test" id="s1-s1-s1" pass="1" fail="0" skip="0">Robot.Tests.Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

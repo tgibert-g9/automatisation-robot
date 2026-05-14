@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.13 on win32)" generated="2026-05-12T10:24:53.670423" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="C:\Users\tgibert\Desktop\robot\tests\test.robot">
+<test id="s1-t1" name="Mon Premier Test" line="2">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-12T10:24:53.722258" level="INFO">Bonjour Thomas</msg>
+<arg>Bonjour Thomas</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-12T10:24:53.722029" elapsed="0.000278"/>
+</kw>
+<status status="PASS" start="2026-05-12T10:24:53.721312" elapsed="0.001295"/>
+</test>
+<status status="PASS" start="2026-05-12T10:24:53.672919" elapsed="0.050266"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="1" fail="0" skip="0">Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
