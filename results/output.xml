@@ -1,115 +1,204 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.13.13 on win32)" generated="2026-05-14T18:03:40.499965" rpa="false" schemaversion="5">
+<robot generator="Robot 7.4.2 (Python 3.13.13 on win32)" generated="2026-05-15T10:53:09.726285" rpa="false" schemaversion="5">
 <suite id="s1" name="Robot" source="C:\Users\tgibert\Desktop\robot">
 <suite id="s1-s1" name="Tests" source="C:\Users\tgibert\Desktop\robot\tests">
 <suite id="s1-s1-s1" name="Test" source="C:\Users\tgibert\Desktop\robot\tests\test.robot">
-<test id="s1-s1-s1-t1" name="Remplir Formulaire Téléchargement" line="15">
+<test id="s1-s1-s1-t1" name="Telecharger Plusieurs DCE" line="18">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-05-15T10:53:10.267039" level="INFO">${USER_HOME} = C:\Users\tgibert</msg>
+<var>${USER_HOME}</var>
+<arg>USERPROFILE</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-05-15T10:53:10.266695" elapsed="0.000646"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T10:53:10.269782" level="INFO">${FINAL_PATH} = C:\Users\tgibert\Documents\dce</msg>
+<var>${FINAL_PATH}</var>
+<arg>${USER_HOME}${/}Documents${/}dce</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T10:53:10.269115" elapsed="0.001457"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<msg time="2026-05-15T10:53:10.272070" level="INFO" html="true">Directory '&lt;a href="file://C:\Users\tgibert\Documents\dce"&gt;C:\Users\tgibert\Documents\dce&lt;/a&gt;' already exists.</msg>
+<arg>${FINAL_PATH}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="PASS" start="2026-05-15T10:53:10.271643" elapsed="0.001051"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Remove Files" owner="OperatingSystem">
+<msg time="2026-05-15T10:53:10.288527" level="INFO" html="true">Removed file '&lt;a href="file://C:\Users\tgibert\Documents\dce\AO13_2026VP (2).zip.crdownload"&gt;C:\Users\tgibert\Documents\dce\AO13_2026VP (2).zip.crdownload&lt;/a&gt;'.</msg>
+<arg>${FINAL_PATH}${/}*.crdownload</arg>
+<doc>Uses `Remove File` to remove multiple files one-by-one.</doc>
+<status status="PASS" start="2026-05-15T10:53:10.274075" elapsed="0.014797"/>
+</kw>
+<arg>Remove Files</arg>
+<arg>${FINAL_PATH}${/}*.crdownload</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-05-15T10:53:10.273491" elapsed="0.015527"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-15T10:53:10.290554" level="INFO">${prefs} = {'download.default_directory': 'C:\\Users\\tgibert\\Documents\\dce', 'download.prompt_for_download': False, 'safebrowsing.enabled': False}</msg>
+<var>${prefs}</var>
+<arg>download.default_directory=${FINAL_PATH}</arg>
+<arg>download.prompt_for_download=${FALSE}</arg>
+<arg>safebrowsing.enabled=${FALSE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-15T10:53:10.289532" elapsed="0.001287"/>
+</kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:41.169046" level="INFO">Opening browser 'chrome' to base url 'https://www.marchespublics.gov.ma/index.php?page=entreprise.EntrepriseDemandeTelechargementDce&amp;refConsultation=998513&amp;orgAcronyme=q9t'.</msg>
-<arg>${URL}</arg>
+<msg time="2026-05-15T10:53:10.292389" level="INFO">Opening browser 'chrome' to base url 'about:blank'.</msg>
+<arg>about:blank</arg>
 <arg>chrome</arg>
-<arg>options=add_argument("--headless=new");add_argument("--disable-gpu");add_argument("--no-sandbox")</arg>
+<arg>options=add_argument("--headless=new"); add_argument("--window-size=1920,1080"); add_experimental_option("prefs", ${prefs})</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-05-14T18:03:41.168270" elapsed="5.105803"/>
+<status status="PASS" start="2026-05-15T10:53:10.291563" elapsed="1.915990"/>
 </kw>
-<kw name="Maximize Browser Window" owner="SeleniumLibrary">
-<doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2026-05-14T18:03:46.274672" elapsed="0.041382"/>
+<for flavor="IN">
+<iter>
+<kw name="Fetch From Right" owner="String">
+<msg time="2026-05-15T10:53:12.209628" level="INFO">${REF} = 998513&amp;orgAcronyme=q9t</msg>
+<var>${REF}</var>
+<arg>${LIEN}</arg>
+<arg>refConsultation=</arg>
+<doc>Returns contents of the ``string`` after the last occurrence of ``marker``.</doc>
+<status status="PASS" start="2026-05-15T10:53:12.209065" elapsed="0.001074"/>
 </kw>
+<kw name="Fetch From Left" owner="String">
+<msg time="2026-05-15T10:53:12.211000" level="INFO">${REF} = 998513</msg>
+<var>${REF}</var>
+<arg>${REF}</arg>
+<arg>&amp;</arg>
+<doc>Returns contents of the ``string`` before the first occurrence of ``marker``.</doc>
+<status status="PASS" start="2026-05-15T10:53:12.210427" elapsed="0.000801"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T10:53:12.211728" level="INFO">Opening url 'https://www.marchespublics.gov.ma/index.php?page=entreprise.EntrepriseDemandeTelechargementDce&amp;refConsultation=998513&amp;orgAcronyme=q9t'</msg>
+<arg>${LIEN}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T10:53:12.211403" elapsed="6.342640"/>
+</kw>
+<kw name="Processus Telechargement">
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${NOM_FIELD}</arg>
-<arg>timeout=20s</arg>
+<arg>20s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-05-14T18:03:46.316534" elapsed="0.054549"/>
+<status status="PASS" start="2026-05-15T10:53:18.554872" elapsed="0.045682"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:46.372268" level="INFO">Typing text 'Test1' into text field 'xpath=//input[contains(@id, '_nom')]'.</msg>
+<msg time="2026-05-15T10:53:18.601126" level="INFO">Typing text 'Test1' into text field 'xpath=//input[contains(@id, '_nom')]'.</msg>
 <arg>${NOM_FIELD}</arg>
 <arg>Test1</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-14T18:03:46.371646" elapsed="0.217027"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${PRENOM_FIELD}</arg>
-<arg>timeout=20s</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-05-14T18:03:46.589221" elapsed="0.045809"/>
+<status status="PASS" start="2026-05-15T10:53:18.600749" elapsed="0.176809"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:46.636164" level="INFO">Typing text 'Test2' into text field 'xpath=//input[@title='Prénom']'.</msg>
+<msg time="2026-05-15T10:53:18.778748" level="INFO">Typing text 'Test2' into text field 'xpath=//input[@title='Prénom']'.</msg>
 <arg>${PRENOM_FIELD}</arg>
 <arg>Test2</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-14T18:03:46.635566" elapsed="0.161141"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${MAIL_FIELD}</arg>
-<arg>timeout=20s</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-05-14T18:03:46.797242" elapsed="0.033165"/>
+<status status="PASS" start="2026-05-15T10:53:18.777899" elapsed="0.125251"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:46.831378" level="INFO">Typing text 'Test@gmail.com' into text field 'xpath=//input[@title='Adresse électronique']'.</msg>
+<msg time="2026-05-15T10:53:18.903761" level="INFO">Typing text 'test@gmail.com' into text field 'xpath=//input[@title='Adresse électronique']'.</msg>
 <arg>${MAIL_FIELD}</arg>
-<arg>Test@gmail.com</arg>
+<arg>test@gmail.com</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-14T18:03:46.830910" elapsed="0.174040"/>
+<status status="PASS" start="2026-05-15T10:53:18.903362" elapsed="0.157951"/>
 </kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T10:53:19.061903" level="INFO">Clicking element 'xpath=//input[contains(@id, 'accepterConditions')]'.</msg>
 <arg>${CHECKBOX_CGU}</arg>
-<arg>timeout=20s</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-05-14T18:03:47.005473" elapsed="0.036937"/>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T10:53:19.061519" elapsed="0.083834"/>
 </kw>
-<kw name="Select Checkbox" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:47.043418" level="INFO">Selecting checkbox 'xpath=//input[contains(@id, 'accepterConditions')]'.</msg>
-<arg>${CHECKBOX_CGU}</arg>
-<doc>Selects the checkbox identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-14T18:03:47.042986" elapsed="0.193625"/>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T10:53:21.147249" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T10:53:19.145691" elapsed="2.002885"/>
 </kw>
 <kw name="Execute Javascript" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:47.237625" level="INFO">Executing JavaScript:
-document.getElementById("WACLauncher__Button").style.display="none";
+<msg time="2026-05-15T10:53:21.151912" level="INFO">Executing JavaScript:
+const el=document.getElementById("WACLauncher__Button"); if(el){el.remove();}
 Without any arguments.</msg>
-<arg>document.getElementById("WACLauncher__Button").style.display="none";</arg>
+<arg>const el=document.getElementById("WACLauncher__Button"); if(el){el.remove();}</arg>
 <doc>Executes the given JavaScript code with possible arguments.</doc>
-<status status="PASS" start="2026-05-14T18:03:47.237047" elapsed="0.014436"/>
+<status status="PASS" start="2026-05-15T10:53:21.149375" elapsed="0.013732"/>
 </kw>
-<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${VALIDATE_BTN}</arg>
-<arg>timeout=20s</arg>
-<doc>Waits until the element ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-05-14T18:03:47.251961" elapsed="0.058665"/>
+<arg>20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T10:53:21.163335" elapsed="0.017980"/>
 </kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:47.311747" level="INFO">Clicking element 'xpath=//input[contains(@id, 'validateButton')]'.</msg>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T10:53:21.181863" level="INFO">Clicking button 'xpath=//input[contains(@id, 'validateButton')]'.</msg>
 <arg>${VALIDATE_BTN}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-14T18:03:47.311104" elapsed="2.218215"/>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T10:53:21.181500" elapsed="2.548916"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${BTN_TELECHARGER}</arg>
-<arg>timeout=30s</arg>
+<arg>30s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-05-14T18:03:49.529941" elapsed="0.036191"/>
+<status status="PASS" start="2026-05-15T10:53:23.730642" elapsed="0.036619"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-05-14T18:03:49.566962" level="INFO">Clicking element 'xpath=//a[contains(@id, 'completeDownload')]'.</msg>
+<msg time="2026-05-15T10:53:23.768058" level="INFO">Clicking element 'xpath=//a[contains(@id, 'completeDownload')]'.</msg>
 <arg>${BTN_TELECHARGER}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-05-14T18:03:49.566511" elapsed="2.566824"/>
+<status status="PASS" start="2026-05-15T10:53:23.767464" elapsed="0.119284"/>
 </kw>
-<kw name="Close Browser" owner="SeleniumLibrary">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T10:53:53.888113" level="INFO">Slept 30 seconds.</msg>
+<arg>30s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T10:53:23.887073" elapsed="30.002015"/>
+</kw>
+<kw name="List Directory" owner="OperatingSystem">
+<msg time="2026-05-15T10:53:53.890288" level="INFO" html="true">Listing contents of directory '&lt;a href="file://C:\Users\tgibert\Documents\dce"&gt;C:\Users\tgibert\Documents\dce&lt;/a&gt;'.</msg>
+<msg time="2026-05-15T10:53:53.891322" level="INFO">3 items:
+AO13_2026VP (1).zip
+AO13_2026VP (2).zip
+AO13_2026VP.zip</msg>
+<msg time="2026-05-15T10:53:53.891970" level="INFO">${files} = ['AO13_2026VP (1).zip', 'AO13_2026VP (2).zip', 'AO13_2026VP.zip']</msg>
+<var>${files}</var>
+<arg>${PATH}</arg>
+<doc>Returns and logs items in a directory, optionally filtered with ``pattern``.</doc>
+<status status="PASS" start="2026-05-15T10:53:53.889510" elapsed="0.002694"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Contenu du dossier après téléchargement : ${files}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T10:53:53.892650" elapsed="0.001098"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>DCE ${REF} traité avec succès.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T10:53:53.894148" elapsed="0.000814"/>
+</kw>
+<arg>${REF}</arg>
+<arg>${FINAL_PATH}</arg>
+<status status="PASS" start="2026-05-15T10:53:18.554375" elapsed="35.340766"/>
+</kw>
+<var name="${LIEN}">https://www.marchespublics.gov.ma/index.php?page=entreprise.EntrepriseDemandeTelechargementDce&amp;refConsultation=998513&amp;orgAcronyme=q9t</var>
+<status status="PASS" start="2026-05-15T10:53:12.208736" elapsed="41.686535"/>
+</iter>
+<var>${LIEN}</var>
+<value>@{URLS}</value>
+<status status="PASS" start="2026-05-15T10:53:12.208059" elapsed="41.687295"/>
+</for>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2026-05-14T18:03:52.133926" elapsed="2.158107"/>
+<status status="PASS" start="2026-05-15T10:53:53.895677" elapsed="2.225663"/>
 </kw>
-<status status="PASS" start="2026-05-14T18:03:41.164752" elapsed="13.128465"/>
+<status status="PASS" start="2026-05-15T10:53:10.262899" elapsed="45.859353"/>
 </test>
-<status status="PASS" start="2026-05-14T18:03:40.701610" elapsed="13.605017"/>
+<status status="PASS" start="2026-05-15T10:53:09.815233" elapsed="46.319127"/>
 </suite>
-<status status="PASS" start="2026-05-14T18:03:40.673145" elapsed="13.679845"/>
+<status status="PASS" start="2026-05-15T10:53:09.804181" elapsed="46.339287"/>
 </suite>
-<status status="PASS" start="2026-05-14T18:03:40.511785" elapsed="13.862017"/>
+<status status="PASS" start="2026-05-15T10:53:09.732597" elapsed="46.415373"/>
 </suite>
 <statistics>
 <total>
